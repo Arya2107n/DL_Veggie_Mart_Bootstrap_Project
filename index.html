@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fresh Veggie Mart</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Loader styles */
+    #loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #27ae60;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 1s ease;
+    }
+
+    #loader .fa-leaf {
+      font-size: 5rem;
+      margin-bottom: 20px;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    #loader.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f4f4f4, #e0f7fa);
+      color: #333;
+      margin: 0 !important; /* Remove default body margin */
+      padding: 0;
+    }
+
+    .navbar {
+      background: linear-gradient(to right, #27ae60, #2ecc71);
+      border: none;
+      border-radius: 0;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+      padding: 20px 0; /* Increased height */
+      margin-bottom: 0 !important; /* Remove gap below navbar */
+    }
+
+    .navbar-brand,
+    .navbar-nav li a {
+      color: white !important;
+      font-weight: 600;
+      font-size: 18px;
+      transition: color 0.3s ease;
+      padding-top: 20px;
+      padding-bottom: 20px;
+    }
+
+    .navbar-nav li a:hover {
+      color: #f1c40f !important;
+    }
+
+    .carousel,
+    .carousel-inner,
+    .carousel .item,
+    .carousel img {
+      height: 100vh;
+      width: 100%;
+      margin: 0; /* Ensure no margin on carousel */
+      padding: 0; /* Ensure no padding on carousel */
+    }
+
+    .carousel img {
+      object-fit: cover;
+      filter: brightness(100%);
+      border-radius: 0;
+    }
+
+    .carousel-caption {
+      background: rgba(0, 0, 0, 0.5);
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    .section {
+      padding: 60px 0;
+      margin: 20px 0;
+      border-radius: 15px;
+      background: white;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+      animation: fadeInUp 0.7s ease both;
+    }
+
+    .no-padding {
+      padding: 0 !important; /* Reinforce no padding */
+      margin: 0 !important; /* Reinforce no margin */
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section:hover {
+      transform: translateY(-5px);
+    }
+
+    .section h2 {
+      color: #27ae60;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 15px 0;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .footer {
+      background: linear-gradient(to right, #27ae60, #2ecc71);
+      color: white;
+      padding: 40px 0;
+      text-align: center;
+      margin-top: 40px;
+      border-top: 5px solid #f1c40f;
+    }
+
+    .footer a {
+      color: #f1c40f;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      padding: 10px;
+      margin-bottom: 15px;
+      width: 100%;
+    }
+
+    .contact-form button {
+      background: #27ae60;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 5px;
+      transition: background 0.3s ease;
+    }
+
+    .contact-form button:hover {
+      background: #219653;
+    }
+
+    .fa {
+      margin-right: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .carousel img {
+        height: 100vh;
+      }
+      .section {
+        padding: 40px 0;
+      }
+      .navbar-brand,
+      .navbar-nav li a {
+        padding-top: 15px;
+        padding-bottom: 15px;
+      }
+    }
+     .top {
+      position: fixed;
+      bottom: 30px;
+      left: 30px; /* moved from right to left */
+      background-color: #28a745;
+      padding: 12px 18px;
+      border-radius: 30px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+      z-index: 99;
+      opacity: 0; /* Hidden by default */
+      pointer-events: none; /* Prevent interaction when hidden */
+    }
+
+    .top.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .top a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      font-size: 16px;
+      transition: color 0.2s ease;
+    }
+
+    .top:hover {
+      background-color: #218838;
+      transform: scale(1.05);
+    }
+
+    .top a:hover {
+      color: #e2e6ea;
+    }
+
+    /* === Quick Cart === */
+    #quickCartIcon {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #27ae60;
+      color: white;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      font-size: 24px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    #quickCartIcon span {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      background: #f1c40f;
+      color: #2c3e50;
+      font-size: 12px;
+      font-weight: bold;
+      border-radius: 50%;
+      padding: 2px 6px;
+    }
+
+    #quickCartPanel {
+      position: fixed;
+      right: -350px;
+      top: 0;
+      height: 100%;
+      width: 300px;
+      background: #fff;
+      box-shadow: -4px 0 10px rgba(0,0,0,0.2);
+      z-index: 9998;
+      transition: right 0.4s ease;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    #quickCartPanel.open {
+      right: 0;
+    }
+
+    #quickCartPanel h4 {
+      margin-bottom: 15px;
+      color: #27ae60;
+    }
+
+    #cartItems {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    #cartItems li {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .cart-footer {
+      border-top: 1px solid #ccc;
+      padding-top: 15px;
+      margin-top: 20px;
+    }
+
+    /* === Floating Vegetables Background === */
+    .floating-vegetables {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      top: 0;
+      left: 0;
+      z-index: 0; /* Below all content */
+      pointer-events: none;
+    }
+
+    .floating-vegetables img.veg {
+      position: absolute;
+      width: 60px; /* Slightly larger for better visibility */
+      opacity: 0.7; /* Subtle transparency */
+      animation: floatPath 12s linear infinite;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2)); /* Soft shadow for depth */
+    }
+
+    /* Advanced floating animation with random paths */
+    @keyframes floatPath {
+      0% {
+        transform: translate(0, 100vh) scale(0.6) rotate(0deg);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.9;
+      }
+      50% {
+        transform: translate(calc(10vw * var(--random-x, 1)), calc(-20vh * var(--random-y, 1))) scale(1.1) rotate(180deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(calc(20vw * var(--random-x, 1)), -20vh) scale(0.8) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Random positions, delays, and animation variations */
+    .floating-vegetables img.veg:nth-child(1) { left: 10%; animation-delay: 0s; --random-x: 1.5; --random-y: 0.8; }
+    .floating-vegetables img.veg:nth-child(2) { left: 20%; animation-delay: 2s; --random-x: -1.2; --random-y: 1.2; }
+    .floating-vegetables img.veg:nth-child(3) { left: 30%; animation-delay: 4s; --random-x: 0.9; --random-y: 0.6; }
+    .floating-vegetables img.veg:nth-child(4) { left: 45%; animation-delay: 1s; --random-x: -1.5; --random-y: 1.0; }
+    .floating-vegetables img.veg:nth-child(5) { left: 65%; animation-delay: 3s; --random-x: 1.0; --random-y: 0.7; }
+    .floating-vegetables img.veg:nth-child(6) { left: 80%; animation-delay: 5s; --random-x: -0.8; --random-y: 1.3; }
+  </style>
+</head>
+
+<body id="top">
+  <!-- Loader -->
+  <div id="loader" role="alert" aria-live="assertive" aria-label="Loading screen">
+    <i class="fa fa-leaf"></i>
+    DL HE TO FRESH HAI !
+  </div>
+
+  <!-- Floating Vegetables Background -->
+  <div class="floating-vegetables">
+    <img src="https://img.icons8.com/color/96/tomato.png" class="veg" alt="Tomato" />
+    <img src="https://img.icons8.com/color/96/broccoli.png" class="veg" alt="Broccoli" />
+    <img src="https://img.icons8.com/color/96/carrot.png" class="veg" alt="Carrot" />
+    <img src="https://img.icons8.com/color/96/cabbage.png" class="veg" alt="Cabbage" />
+    <img src="https://img.icons8.com/color/96/avocado.png" class="veg" alt="Avocado" />
+    <img src="https://img.icons8.com/color/96/pepper.png" class="veg" alt="Pepper" />
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-default" style="z-index: 1;">
+    <div class="container-fluid">
+      <div class="navbar-header">
+        <button
+          type="button"
+          class="navbar-toggle"
+          data-toggle="collapse"
+          data-target="#myNavbar"
+        >
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand" href="index.html">
+          <i class="fa fa-leaf"></i> DL Veggie Mart
+        </a>
+      </div>
+      <div class="collapse navbar-collapse" id="myNavbar">
+        <ul class="nav navbar-nav navbar-right">
+          <li><a href="index.html"><i class="fa fa-home"></i> Home</a></li>
+          <li><a href="about.html"><i class="fa fa-info-circle"></i> About</a></li>
+          <li><a href="products.html"><i class="fa fa-shopping-basket"></i> Products</a></li>
+          <li><a href="contact.html"><i class="fa fa-envelope"></i> Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Carousel -->
+  <section class="section no-padding">
+    <div id="myCarousel" class="carousel slide" data-ride="carousel">
+      <ol class="carousel-indicators">
+        <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
+        <li data-target="#myCarousel" data-slide-to="1"></li>
+        <li data-target="#myCarousel" data-slide-to="2"></li>
+      </ol>
+      <div class="carousel-inner">
+        <div class="item active">
+          <img src="https://content.jdmagicbox.com/comp/def_content/vegetable-wholesalers/3-vegetable-wholesalers-3-xvshn.jpg" alt="Fresh Vegetables" />
+          <div class="carousel-caption">
+            <h3>Fresh from the Farm</h3>
+            <p>Discover our organic vegetables!</p>
+          </div>
+        </div>
+        <div class="item">
+          <img src="https://www.thegardener.co.za/wp-content/uploads/2018/05/Fotolia_93014626_Subscription_Monthly_M.jpg" alt="Organic Greens" />
+          <div class="carousel-caption">
+            <h3>Green and Healthy</h3>
+            <p>Pesticide-free greens for you!</p>
+          </div>
+        </div>
+        <div class="item">
+          <img src="https://www.5amfresh.com/assets/images/blog/high-quality-vegetables-at-best-prices.webp" alt="Farm Fresh" />
+          <div class="carousel-caption">
+            <h3>Support Local Farmers</h3>
+            <p>Freshly harvested daily!</p>
+          </div>
+        </div>
+      </div>
+      <a class="left carousel-control" href="#myCarousel" data-slide="prev">
+        <span class="glyphicon glyphicon-chevron-left"></span>
+        <span class="sr-only">Previous</span>
+      </a>
+      <a class="right carousel-control" href="#myCarousel" data-slide="next">
+        <span class="glyphicon glyphicon-chevron-right"></span>
+        <span class="sr-only">Next</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Content Sections -->
+  <div class="container" style="position: relative; z-index: 0;">
+    <!-- Welcome Section -->
+    <section class="section">
+      <h2 class="text-center"><i class="fa fa-store"></i> Welcome to Fresh Veggie Mart</h2>
+      <p class="text-center">Your one-stop shop for fresh, organic, and locally sourced vegetables. We bring the farm to your table with quality and care.</p>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="section">
+      <h2 class="text-center"><i class="fa fa-star"></i> Featured Products</h2>
+      <div class="row">
+        <div class="col-md-4">
+          <div class="product-card">
+            <img src="https://static.vecteezy.com/system/resources/previews/055/504/785/large_2x/ripe-red-tomatoes-at-sunset-fresh-from-the-farm-organic-produce-healthy-food-free-photo.jpeg" alt="Tomatoes" />
+            <h3><i class="fa fa-apple-whole"></i> Tomatoes</h3>
+            <p>Fresh, juicy tomatoes perfect for salads.</p>
+            <p><strong>$2.99/kg</strong></p>
+            <button onclick="addToCart('Tomatoes', 2.99)" class="btn btn-success btn-sm">Add to Cart</button>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1597362925123-77861d3fbac7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Broccoli" />
+            <h3><i class="fa fa-leaf"></i> Broccoli</h3>
+            <p>Crisp, green broccoli packed with nutrients.</p>
+            <p><strong>$3.49/kg</strong></p>
+            <button onclick="addToCart('Broccoli', 3.49)" class="btn btn-success btn-sm">Add to Cart</button>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="product-card">
+            <img src="https://static.toiimg.com/thumb/resizemode-4,width-1280,height-720,msid-105672842/105672842.jpg" alt="Carrots" />
+            <h3><i class="fa fa-carrot"></i> Carrots</h3>
+            <p>Sweet and crunchy carrots for snacking.</p>
+            <p><strong>$1.99/kg</strong></p>
+            <button onclick="addToCart('Carrots', 1.99)" class="btn btn-success btn-sm">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="section">
+      <h2 class="text-center"><i class="fa fa-heart"></i> Why Choose Us</h2>
+      <div class="row text-center">
+        <div class="col-md-3">
+          <i class="fa fa-seedling fa-2x text-success"></i>
+          <h4>Organic</h4>
+          <p>100% organic produce, free from harmful chemicals.</p>
+        </div>
+        <div class="col-md-3">
+          <i class="fa fa-handshake-angle fa-2x text-success"></i>
+          <h4>Local</h4>
+          <p>Sourced from local farmers to support the community.</p>
+        </div>
+        <div class="col-md-3">
+          <i class="fa fa-lemon fa-2x text-success"></i>
+          <h4>Fresh</h4>
+          <p>Harvested daily for maximum freshness.</p>
+        </div>
+        <div class="col-md-3">
+          <i class="fa fa-award fa-2x text-success"></i>
+          <h4>Quality</h4>
+          <p>Strict quality checks to ensure the best produce.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 Fresh Veggie Mart. All rights reserved.</p>
+      <p>
+        <i class="fa fa-envelope"></i>
+        <a href="mailto:info@freshveggiemart.com">info@freshveggiemart.com</a> |
+        <i class="fa fa-phone"></i> +1-234-567-890
+      </p>
+      <p>
+        <a href="about.html">About</a> |
+        <a href="products.html">Products</a> |
+        <a href="blog.html">Blog</a> |
+        <a href="contact.html">Contact</a> |
+        <a href="faq.html">FAQ</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Quick Cart Button -->
+  <div id="quickCartIcon" onclick="toggleCart()">
+    <i class="fa fa-shopping-cart"></i>
+    <span id="cartCount">0</span>
+  </div>
+
+  <!-- Slide-in Cart Panel -->
+  <div id="quickCartPanel">
+    <h4><i class="fa fa-cart-shopping"></i> Your Cart</h4>
+    <ul id="cartItems"></ul>
+    <div class="cart-footer">
+      <strong>Total: $<span id="cartTotal">0.00</span></strong>
+      <button class="btn btn-success btn-block">Checkout</button>
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <div class="top">
+      <a href="#top">Back to top</a>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  <script>
+    window.addEventListener('load', () => {
+      const loader = document.getElementById('loader');
+      setTimeout(() => {
+        loader.classList.add('hidden');
+        setTimeout(() => {
+          loader.style.display = 'none';
+        }, 1500);
+      }, 3000);
+    });
+
+    // Show/hide Back to Top button on scroll
+    window.addEventListener('scroll', () => {
+      const backToTop = document.querySelector('.top'); // Updated to use class selector
+      if (window.scrollY > 100) { // Show button after scrolling 100px
+        backToTop.classList.add('visible');
+      } else {
+        backToTop.classList.remove('visible');
+      }
+    });
+
+    let cartItems = [];
+
+    function toggleCart() {
+      document.getElementById('quickCartPanel').classList.toggle('open');
+    }
+
+    function addToCart(name, price) {
+      cartItems.push({ name, price });
+      updateCartUI();
+    }
+
+    function removeFromCart(index) {
+      cartItems.splice(index, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const cartList = document.getElementById('cartItems');
+      const cartCount = document.getElementById('cartCount');
+      const cartTotal = document.getElementById('cartTotal');
+      let total = 0;
+      cartList.innerHTML = '';
+
+      cartItems.forEach((item, index) => {
+        total += item.price;
+        const li = document.createElement('li');
+        li.innerHTML = `${item.name} - $${item.price.toFixed(2)} <a href="#" onclick="removeFromCart(${index})" style="color: red;">&times;</a>`;
+        cartList.appendChild(li);
+      });
+
+      cartCount.textContent = cartItems.length;
+      cartTotal.textContent = total.toFixed(2);
+    }
+
+    function scrollToTop() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    }
+  </script>
+</body>
+</html>

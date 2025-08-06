@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Fresh Veggie Mart offers 100% organic, farm-to-table produce with sustainable practices.">
+  <meta name="keywords" content="organic vegetables, farm-to-table, sustainable farming, fresh produce">
+  <meta property="og:title" content="About Us - Fresh Veggie Mart">
+  <meta property="og:description" content="Learn about our mission to provide fresh, organic produce with eco-friendly practices.">
+  <meta property="og:image" content="https://www.freshveggiemart.com/images/logo.png">
+  <meta property="og:url" content="https://www.freshveggiemart.com/about.html">
+  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/188/188936.png">
+  <title>About Us - Fresh Veggies</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" />
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;600;800&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    body {
+      background-color: #1a3c34;
+      color: #2e7d32;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 50%, rgba(46, 125, 50, 0.5) 0%, rgba(26, 60, 52, 0.8) 70%);
+      animation: cosmicSwirl 30s ease-in-out infinite;
+    }
+
+    .veggie-particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .veggie-particle {
+      position: absolute;
+      width: 30px;
+      opacity: 0.4;
+      animation: orbitVeggie 20s linear infinite;
+    }
+
+    .veggie-particle:nth-child(1) {
+      top: 10%;
+      left: 20%;
+      width: 25px;
+      animation-duration: 18s;
+      animation-delay: 0s;
+    }
+
+    .veggie-particle:nth-child(2) {
+      top: 30%;
+      left: 70%;
+      width: 35px;
+      animation-duration: 22s;
+      animation-delay: 2s;
+    }
+
+    .veggie-particle:nth-child(3) {
+      top: 60%;
+      left: 30%;
+      width: 28px;
+      animation-duration: 15s;
+      animation-delay: 4s;
+    }
+
+    .veggie-particle:nth-child(4) {
+      top: 80%;
+      left: 60%;
+      width: 32px;
+      animation-duration: 25s;
+      animation-delay: 6s;
+    }
+
+    .veggie-particle:nth-child(5) {
+      top: 20%;
+      left: 50%;
+      width: 30px;
+      animation-duration: 20s;
+      animation-delay: 8s;
+    }
+
+    @keyframes cosmicSwirl {
+      0% {
+        transform: rotate(0deg) scale(1);
+        opacity: 0.5;
+      }
+      50% {
+        transform: rotate(180deg) scale(1.1);
+        opacity: 0.7;
+      }
+      100% {
+        transform: rotate(360deg) scale(1);
+        opacity: 0.5;
+      }
+    }
+
+    @keyframes orbitVeggie {
+      0% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+        opacity: 0.4;
+      }
+      50% {
+        transform: translate(50px, 30px) rotate(180deg) scale(1.2);
+        opacity: 0.6;
+      }
+      100% {
+        transform: translate(0, 0) rotate(360deg) scale(1);
+        opacity: 0.4;
+      }
+    }
+
+    .navbar {
+      background: linear-gradient(to right, #27ae60, #2ecc71);
+      border: none;
+      border-radius: 0;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+      padding: 15px 0;
+      margin-bottom: 0;
+      z-index: 1000;
+    }
+
+    .navbar-brand,
+    .navbar-nav li a {
+      color: white !important;
+      font-weight: 600;
+      font-size: 18px;
+      transition: color 0.3s ease, transform 0.2s ease;
+      position: relative;
+    }
+
+    .navbar-nav li a:hover {
+      color: #f1c40f !important;
+      transform: translateY(-2px);
+    }
+
+    .navbar-nav li a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -2px;
+      left: 0;
+      background-color: #f1c40f;
+      transition: width 0.3s ease;
+    }
+
+    .navbar-nav li a:hover::after {
+      width: 100%;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .hero {
+      background: url('https://images.unsplash.com/photo-1500595046743-ddf4d3d753fd') center/cover no-repeat;
+      height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+      position: relative;
+      z-index: 1;
+      animation: fadeInHero 2s ease-in-out;
+    }
+
+    @keyframes fadeInHero {
+      from { opacity: 0; transform: scale(1.1); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2rem; }
+    }
+
+    .section {
+      padding: 60px 30px;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(232, 245, 233, 0.6), rgba(241, 248, 233, 0.6));
+      backdrop-filter: blur(5px);
+      position: relative;
+      z-index: 1;
+    }
+
+    .section h2 {
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+      font-weight: 800;
+    }
+
+    .about-cards, .flex-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background-color: rgba(255, 255, 255, 0.7);
+      padding: 25px 20px;
+      border-radius: 50px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      transition: transform 0.4s ease, box-shadow 0.4s ease, rotate 0.4s ease;
+      animation: slideIn 1s ease-in-out forwards;
+      opacity: 0;
+      transform-style: preserve-3d;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) rotateX(5deg) rotateY(5deg);
+      box-shadow: 0 15px 30px rgba(0, 128, 0, 0.2);
+    }
+
+    .card h3 {
+      color: #2e7d32;
+      margin-bottom: 15px;
+      font-size: 1.5rem;
+    }
+
+    .card p {
+      color: #555;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .card img {
+      border-radius: 20px;
+      width: 80%;
+      height: 400px;
+      /* border-radius: 50%; */
+      display: block;
+      margin: 0 auto 15px;
+      object-fit: cover;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateY(60px) scale(0.9);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+    }
+
+    :root {
+      --card-delay: 0.2s;
+    }
+
+    .card:nth-child(1) { animation-delay: calc(var(--card-delay) * 1); }
+    .card:nth-child(2) { animation-delay: calc(var(--card-delay) * 2); }
+    .card:nth-child(3) { animation-delay: calc(var(--card-delay) * 3); }
+    .card:nth-child(4) { animation-delay: calc(var(--card-delay) * 4); }
+    .card:nth-child(5) { animation-delay: calc(var(--card-delay) * 5); }
+    .card:nth-child(6) { animation-delay: calc(var(--card-delay) * 6); }
+    .card:nth-child(7) { animation-delay: calc(var(--card-delay) * 7); }
+    .card:nth-child(8) { animation-delay: calc(var(--card-delay) * 8); }
+
+    footer {
+      background: #2e7d32;
+      color: #fff;
+      padding: 40px 20px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    footer h4 {
+      margin-bottom: 10px;
+      font-weight: 600;
+      font-size: 1.2rem;
+    }
+
+    footer p {
+      font-size: 0.95rem;
+      color: #dcedc8;
+    }
+
+    .footer-icons {
+      margin-top: 15px;
+    }
+
+    .footer-icons a {
+      margin: 0 10px;
+      text-decoration: none;
+      color: #c8e6c9;
+      font-size: 1.2rem;
+      transition: color 0.3s ease, transform 0.2s ease;
+    }
+
+    .footer-icons a:hover {
+      color: #fff;
+      transform: scale(1.2);
+    }
+
+    .top {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+      background-color: #28a745;
+      padding: 12px 18px;
+      border-radius: 30px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+      z-index: 99;
+    }
+
+    .top a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      font-size: 16px;
+      transition: color 0.2s ease;
+    }
+
+    .top:hover {
+      background-color: #218838;
+      transform: scale(1.05);
+    }
+
+    .top a:hover {
+      color: #e2e6ea;
+    }
+
+    .floating-veggie {
+      position: absolute;
+      right: 20px;
+      bottom: 80px;
+      width: 60px;
+      animation: floatVeggie 6s ease-in-out infinite;
+    }
+
+    .floating-veggie:nth-child(1) {
+      right: 20px;
+      bottom: 80px;
+      width: 50px;
+      animation: floatVeggie 5s ease-in-out infinite;
+    }
+
+    .floating-veggie:nth-child(2) {
+      right: 80px;
+      bottom: 120px;
+      width: 40px;
+      animation: floatVeggie 7s ease-in-out infinite 1s;
+    }
+
+    .floating-veggie:nth-child(3) {
+      right: 50px;
+      bottom: 160px;
+      width: 55px;
+      animation: floatVeggie 6s ease-in-out infinite 2s;
+    }
+
+    @keyframes floatVeggie {
+      0%, 100% { transform: translateY(0) rotate(5deg); }
+      50% { transform: translateY(-30px) rotate(-5deg); }
+    }
+
+    @media (max-width: 600px) {
+      .section h2 { font-size: 2rem; }
+      .hero h1 { font-size: 2rem; }
+      .card img { width: 80px; height: 80px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="top"></div>
+
+  <!-- 🌌 Veggie Particles -->
+  <div class="veggie-particles">
+    <img src="https://cdn-icons-png.flaticon.com/512/135/135620.png" class="veggie-particle" alt="Carrot particle" loading="lazy">
+    <img src="https://cdn-icons-png.flaticon.com/512/135/135763.png" class="veggie-particle" alt="Broccoli particle" loading="lazy">
+    <img src="https://cdn-icons-png.flaticon.com/512/188/188936.png" class="veggie-particle" alt="Leaf particle" loading="lazy">
+    <img src="https://cdn-icons-png.flaticon.com/512/135/135620.png" class="veggie-particle" alt="Carrot particle" loading="lazy">
+  </div>
+
+  <!-- 🌿 Navbar -->
+  <nav class="navbar navbar-default">
+    <div class="container-fluid">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#myNavbar" aria-label="Toggle navigation">
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand" href="index.html">
+          <i class="fa fa-leaf"></i> Fresh Veggie Mart
+        </a>
+      </div>
+      <div class="collapse navbar-collapse" id="myNavbar">
+        <ul class="nav navbar-nav navbar-right">
+          <li><a href="index.html"><i class="fa fa-home"></i> Home</a></li>
+          <li><a href="about.html"><i class="fa fa-info-circle"></i> About</a></li>
+          <li><a href="products.html"><i class="fa fa-shopping-basket"></i> Products</a></li>
+          <li><a href="contact.html"><i class="fa fa-envelope"></i> Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 🌿 Hero Section -->
+  <section class="hero">
+    <h1>Fresh Veggie Mart: Grown with Love</h1>
+  </section>
+
+  <!-- 🥕 Content Sections -->
+  <section class="section">
+    <h2>About Us</h2>
+    <div class="about-cards">
+      <div class="card"><h3>Who We Are</h3><p>We’re a community of organic farmers who believe in fresh, chemical-free produce.</p></div>
+      <div class="card"><h3>Our Mission</h3><p>To promote sustainable agriculture and healthy living using eco-friendly practices.</p></div>
+      <div class="card"><h3>How We Farm</h3><p>No artificial fertilizers, no GMOs — just pure earth-grown nourishment.</p></div>
+      <div class="card"><h3>Organic Promise</h3><p>100% organic certified. Grown with love, care, and responsibility.</p></div>
+      <div class="card"><h3>Farm to Table</h3><p>Daily harvest and direct delivery for peak freshness and nutrition.</p></div>
+      <div class="card"><h3>Sustainability Goals</h3><p>We aim to reduce carbon footprint and water waste by 40% in the next 3 years.</p></div>
+      <div class="card"><h3>Our Team</h3><p>Dedicated farmers, agronomists, and logistics experts working together for your health.</p></div>
+      <div class="card"><h3>Customer Commitment</h3><p>We value trust and satisfaction. Your health and happiness are our top priority.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Our Values</h2>
+    <div class="flex-cards">
+      <div class="card"><h3>Transparency</h3><p>We keep everything honest — from seed to delivery.</p></div>
+      <div class="card"><h3>Community</h3><p>We support local farmers and connect people with real food.</p></div>
+      <div class="card"><h3>Sustainability</h3><p>Eco-friendly methods that give back more than they take.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Meet the Farmers</h2>
+    <div class="flex-cards">
+      <div class="card"><img src="sunita.jpg" alt="Sunita Devi"><h3>Sunita Devi</h3><p>A second-generation farmer preserving heirloom seeds.</p></div>
+      <div class="card"><img src="ramesh.jpg" alt=""><h3>Ramesh Patel</h3><p>Leads innovations in organic composting and soil regeneration.</p></div>
+      <div class="card"><img src="neha.jpg" alt=""><h3>Neha Verma</h3><p>Promotes women-led agriculture and eco-education in villages.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Join Our Journey</h2>
+    <div class="flex-cards">
+      <div class="card"><h3>Subscribe</h3><p>Get updates, recipes, and seasonal harvest alerts.</p></div>
+      <div class="card"><h3>Volunteer</h3><p>Join us at the farm to learn and grow together.</p></div>
+      <div class="card"><h3>Partner</h3><p>We welcome sustainable businesses and co-ops to collaborate.</p></div>
+    </div>
+  </section>
+
+  <!-- 🌾 Footer -->
+  <footer>
+    <h4>Fresh Veggies © 2025</h4>
+    <p>Grown with love. Delivered with care.</p>
+    <div class="footer-icons">
+      <a href="https://twitter.com/yourprofile" aria-label="Twitter"><i class="fa fa-twitter"></i></a>
+      <a href="https://instagram.com/yourprofile" aria-label="Instagram"><i class="fa fa-instagram"></i></a>
+      <a href="mailto:contact@freshveggiemart.com" aria-label="Email"><i class="fa fa-envelope"></i></a>
+    </div>
+    <img src="https://cdn-icons-png.flaticon.com/512/135/135620.png" class="floating-veggie" alt="Floating carrot icon" loading="lazy">
+    <img src="https://cdn-icons-png.flaticon.com/512/2921/2921289.png" class="floating-veggie" alt="Floating tomato icon" loading="lazy">
+    <img src="https://cdn-icons-png.flaticon.com/512/135/135763.png" class="floating-veggie" alt="Floating broccoli icon" loading="lazy">
+    <div class="top">
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <!-- JS Dependencies -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+</body>
+</html>

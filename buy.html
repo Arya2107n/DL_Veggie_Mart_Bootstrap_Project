@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Buy Vegetables - Fresh Veggies Market</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;600;800&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to right, #d4f1d4, #e6ffe6);
+      color: #2e7d32;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 80px auto;
+      background-color: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(102, 187, 106, 0.5);
+      position: relative;
+      z-index: 1;
+      animation: glow 3s ease-in-out infinite;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 2.5rem;
+      color: #388e3c;
+      overflow: hidden;
+      white-space: nowrap;
+      animation: typewriter 3s steps(40) 1s 1 normal both, blink-caret 0.5s step-end infinite;
+    }
+
+    label {
+      display: block;
+      margin-top: 20px;
+      font-weight: 600;
+      color: #2e7d32;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      border: 1px solid #c8e6c9;
+      border-radius: 10px;
+      background-color: #f9fff9;
+      transition: border-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #66bb6a;
+      outline: none;
+      transform: scale(1.02);
+      box-shadow: 0 0 10px rgba(102, 187, 106, 0.3);
+    }
+
+    button {
+      margin-top: 30px;
+      width: 100%;
+      background-color: #66bb6a;
+      color: white;
+      padding: 14px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #388e3c;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(56, 142, 60, 0.4);
+    }
+
+    .back-link {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .back-link a {
+      color: #2e7d32;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    .back-link a:hover {
+      color: #66bb6a;
+    }
+    .navbar {
+      position: sticky;
+      top: 0;
+      background: linear-gradient(to right, #27ae60, #2ecc71);
+      border: none;
+      border-radius: 0;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+      padding: 15px 0;
+      margin-bottom: 0;
+      z-index: 1000;
+    }
+
+    .navbar-brand,
+    .navbar-nav li a {
+      color: white !important;
+      font-weight: 600;
+      font-size: 18px;
+      transition: color 0.3s ease;
+    }
+
+    .navbar-nav li a:hover {
+      color: #f1c40f !important;
+    }
+
+
+    /* Enhanced Interactive Background Animation */
+    .animated-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .animated-bg span {
+      position: absolute;
+      display: block;
+      width: 50px;
+      height: 50px;
+      background-size: contain;
+      background-repeat: no-repeat;
+      animation: floatVeggie 15s linear infinite;
+      opacity: 0.6;
+      transition: transform 0.2s ease;
+    }
+
+    .animated-bg span:nth-child(1) {
+      left: 10%;
+      background-image: url('https://img.icons8.com/color/48/000000/tomato.png');
+      animation-delay: 0s;
+      width: 60px;
+      height: 60px;
+    }
+
+    .animated-bg span:nth-child(2) {
+      left: 25%;
+      background-image: url('https://img.icons8.com/color/48/000000/carrot.png');
+      animation-delay: 3s;
+      width: 55px;
+      height: 55px;
+    }
+
+    .animated-bg span:nth-child(3) {
+      left: 40%;
+      background-image: url('https://img.icons8.com/color/48/000000/broccoli.png');
+      animation-delay: 6s;
+      width: 65px;
+      height: 65px;
+    }
+
+    .animated-bg span:nth-child(4) {
+      left: 55%;
+      background-image: url('https://img.icons8.com/color/48/000000/spinach.png');
+      animation-delay: 9s;
+      width: 50px;
+      height: 50px;
+    }
+
+    .animated-bg span:nth-child(5) {
+      left: 70%;
+      background-image: url('https://img.icons8.com/color/48/000000/bell-pepper.png');
+      animation-delay: 12s;
+      width: 60px;
+      height: 60px;
+    }
+
+    .animated-bg span:nth-child(6) {
+      left: 85%;
+      background-image: url('https://img.icons8.com/color/48/000000/onion.png');
+      animation-delay: 15s;
+      width: 55px;
+      height: 55px;
+    }
+
+    .animated-bg span:nth-child(7) {
+      left: 15%;
+      background-image: url('https://img.icons8.com/color/48/000000/cucumber.png');
+      animation-delay: 18s;
+      width: 50px;
+      height: 50px;
+    }
+
+    @keyframes floatVeggie {
+      0% {
+        transform: translateY(100vh) rotate(0deg) scale(0.7);
+        opacity: 0.3;
+      }
+      50% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-200px) rotate(720deg) scale(1.3);
+        opacity: 0;
+      }
+    }
+
+    @keyframes glow {
+      0%, 100% {
+        box-shadow: 0 0 30px rgba(102, 187, 106, 0.5);
+      }
+      50% {
+        box-shadow: 0 0 50px rgba(102, 187, 106, 0.7);
+      }
+    }
+
+    @keyframes typewriter {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    @keyframes blink-caret {
+      50% { border-right: 2px solid #388e3c; }
+    }
+
+    .success-message {
+      display: none;
+      text-align: center;
+      margin-top: 20px;
+      color: #388e3c;
+      font-weight: 600;
+      font-size: 1.2rem;
+      padding: 15px;
+      background-color: #e8f5e9;
+      border-radius: 10px;
+      animation: popIn 0.5s ease-in;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.8) translateY(20px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        margin: 40px 20px;
+        padding: 30px;
+      }
+      h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Enhanced Interactive Background with Veggie Icons -->
+  <div class="animated-bg">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="container">
+    <h1>Buy Fresh Veggies</h1>
+    <form id="orderForm">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" placeholder="Your name" required>
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+      <label for="veggie">Select Vegetable</label>
+      <select id="veggie" name="veggie" required>
+        <option value="">-- Choose One --</option>
+        <option value="Tomato">Tomato</option>
+        <option value="Broccoli">Broccoli</option>
+        <option value="Carrot">Carrot</option>
+        <option value="Spinach">Spinach</option>
+        <option value="Bell Pepper">Bell Pepper</option>
+        <option value="Onion">Onion</option>
+        <option value="Cucumber">Cucumber</option>
+      </select>
+
+      <label for="quantity">Quantity (kg)</label>
+      <input type="number" id="quantity" name="quantity" placeholder="e.g. 2" min="1" required>
+
+      <label for="address">Delivery Address</label>
+      <textarea id="address" name="address" rows="4" placeholder="Enter your address" required></textarea>
+
+      <button type="submit">Place Order</button>
+    </form>
+    <div class="success-message" id="successMessage">
+      Thank you for shopping from our website! ARYA HAI TO FRESH HAI! 🎉
+    </div>
+    <div class="back-link">
+      <p><a href="index.html">&larr; Back to Home</a></p>
+    </div>
+  </div>
+
+  <script>
+    // Interactive Particle Movement
+    const particles = document.querySelectorAll('.animated-bg span');
+    document.addEventListener('mousemove', (e) => {
+      particles.forEach((particle, index) => {
+        const rect = particle.getBoundingClientRect();
+        const dx = e.clientX - (rect.left + rect.width / 2);
+        const dy = e.clientY - (rect.top + rect.height / 2);
+        const distance = Math.sqrt(dx * dx + dy * dy);
+        const maxDistance = 300;
+        if (distance < maxDistance) {
+          const strength = (maxDistance - distance) / maxDistance;
+          particle.style.transform = `translate(${-dx * strength * 0.1}px, ${-dy * strength * 0.1}px)`;
+        }
+      });
+    });
+
+    // Confetti Animation
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const confetti = [];
+    class Confetti {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height - canvas.height;
+        this.size = Math.random() * 10 + 5;
+        this.speed = Math.random() * 3 + 2;
+        this.color = ['#ff4444', '#ffbb33', '#00C851', '#33b5e5'][Math.floor(Math.random() * 4)];
+        this.angle = Math.random() * 360;
+      }
+      update() {
+        this.y += this.speed;
+        this.x += Math.sin(this.angle) * 0.5;
+        this.angle += 0.1;
+        if (this.y > canvas.height) {
+          this.y = -this.size;
+          this.x = Math.random() * canvas.width;
+        }
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.fillStyle = this.color;
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function initConfetti() {
+      for (let i = 0; i < 50; i++) {
+        confetti.push(new Confetti());
+      }
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confetti.forEach(c => {
+        c.update();
+        c.draw();
+      });
+      requestAnimationFrame(animateConfetti);
+    }
+
+    // Form Submission with Confetti
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const successMessage = document.getElementById('successMessage');
+      successMessage.style.display = 'block';
+      initConfetti();
+      animateConfetti();
+      setTimeout(() => {
+        successMessage.style.display = 'none';
+        confetti.length = 0; // Clear confetti
+        this.reset();
+      }, 4000);
+    });
+
+    // Resize Canvas
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+
+</body>
+</html>

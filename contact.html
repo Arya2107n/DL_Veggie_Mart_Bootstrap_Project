@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact - Fresh Veggies</title>
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      line-height: 1.6;
+      background-color: #f9fff9;
+      color: #333;
+      
+    }
+
+    /* Header */
+    header {
+      background-color: #4CAF50;
+      color: white;
+      padding: 20px 10px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin-bottom: 10px;
+    }
+
+    /* Contact Info */
+    .contact-info {
+      padding: 20px;
+      background-color: #e8f5e9;
+      margin: 20px;
+      border-left: 5px solid #4CAF50;
+    }
+
+    .contact-info a {
+      color: #25D366;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .contact-info a i {
+      margin-left: 5px;
+    }
+
+    /* Contact Form */
+    .contact-form {
+      padding: 20px;
+      background-color: #fff;
+      border: 1px solid #ddd;
+      margin: 20px;
+    }
+
+    .contact-form form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .contact-form label {
+      margin-top: 10px;
+      margin-bottom: 5px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .contact-form button {
+      margin-top: 15px;
+      padding: 10px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .contact-form button:hover {
+      background-color: #45a049;
+    }
+
+    /* Map */
+    .map {
+      margin: 20px;
+      text-align: center;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #333;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 20px;
+      position: relative;
+    }
+
+    .social-icons {
+      margin-top: 10px;
+    }
+
+    .social-icons a {
+      color: white;
+      margin: 0 10px;
+      font-size: 20px;
+      transition: color 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #4CAF50;
+    }
+
+    .top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background-color: #28a745;
+      padding: 12px 18px;
+      border-radius: 30px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+
+    .top a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      font-family: 'Nunito', sans-serif;
+      font-size: 16px;
+      transition: color 0.2s ease;
+    }
+
+    .top:hover {
+      background-color: #218838;
+      transform: scale(1.05);
+    }
+
+    .top a:hover {
+      color: #e2e6ea;
+    }
+    .navbar {
+      position: sticky;
+      top: 0;
+      background: linear-gradient(to right, #27ae60, #2ecc71);
+      border: none;
+      border-radius: 0;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+      padding: 15px 0;
+      margin-bottom: 0;
+      z-index: 1000;
+    }
+
+    .navbar-brand,
+    .navbar-nav li a {
+      color: white !important;
+      font-weight: 600;
+      font-size: 18px;
+      transition: color 0.3s ease;
+    }
+
+    .navbar-nav li a:hover {
+      color: #f1c40f !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ✅ Navbar -->
+  <nav class="navbar navbar-inverse navbar-fixed-top">
+    <div class="container-fluid">
+      <!-- Brand and toggle -->
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#myNavbar">
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand" href="index.html">
+          <i class="fa fa-leaf"></i> Fresh Veggie Mart
+        </a>
+      </div>
+
+      <!-- Navbar links -->
+      <div class="collapse navbar-collapse" id="myNavbar">
+        <ul class="nav navbar-nav navbar-right">
+          <li><a href="index.html"><i class="fa fa-home"></i> Home</a></li>
+          <li><a href="about.html"><i class="fa fa-info-circle"></i> About</a></li>
+          <li><a href="products.html"><i class="fa fa-shopping-basket"></i> Products</a></li>
+          <li><a href="contact.html"><i class="fa fa-envelope"></i> Contact</a></li>
+    
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header Section -->
+  <header>
+    <h1>Fresh Veggies</h1>
+    <p>Contact Us for Fresh and Organic Vegetables</p>
+  </header>
+
+  <!-- Contact Info Section -->
+  <section class="contact-info">
+    <h2>CONTACT US</h2>
+    <p><strong>PHONE:</strong> +91 8320969172</p>
+    <p><strong>E-MAIL:</strong> arya@freshveggies.in</p>
+    <p><strong>WhatsApp:</strong>
+      <a href="https://wa.me/8320969172" target="_blank">
+        Chat Now <i class="fab fa-whatsapp"></i>
+      </a>
+    </p>
+    <p><strong>ADDRESS:</strong> NEAR SAMARKHA CHOKDI, ANAND, GUJARAT</p>
+  </section>
+
+  <!-- Contact Form Section -->
+  <section class="contact-form">
+    <h2>CONTACT FORM</h2>
+    <form>
+      <label for="name">NAME</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="email">E-MAIL</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="message">MESSAGE</label>
+      <textarea id="message" name="message" rows="5" required></textarea>
+
+      <button type="submit">SEND</button>
+    </form>
+  </section>
+
+  <!-- Location Map Section -->
+  <section class="map">
+    <h2>OUR PLACE</h2>
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3683.847182835123!2d72.96302827507822!3d22.584818179482966!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e4f71f092f6d5%3A0xcd69ae71b012dbe3!2sD.L.%20VEG.COMPANY!5e0!3m2!1sen!2sin!4v1753889529325!5m2!1sen!2sin"
+      width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </section>
+
+  <!-- Footer Section -->
+  <footer>
+    <p>&copy; 2025 Fresh Veggies. ALL COPYRIGHTS RESERVED</p>
+    <div class="social-icons">
+      <a href="https://facebook.com/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://wa.me/919876543210" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    </div>
+    <div class="top">
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS + jQuery -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
+</body>
+
+</html>

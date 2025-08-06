@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fresh Veggies Market</title>
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;600;800&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    body {
+      background-color: #f0fff4;
+      color: #333;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      background: linear-gradient(to right, #27ae60, #2ecc71);
+      border: none;
+      border-radius: 0;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+      padding: 15px 0;
+      margin-bottom: 0;
+      z-index: 1000;
+    }
+
+    .navbar-brand,
+    .navbar-nav li a {
+      color: white !important;
+      font-weight: 600;
+      font-size: 18px;
+      transition: color 0.3s ease;
+    }
+
+    .navbar-nav li a:hover {
+      color: #f1c40f !important;
+    }
+
+    .animated-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .animated-bg span {
+      position: absolute;
+      display: block;
+      width: 60px;
+      height: 60px;
+      background: rgba(120, 200, 120, 0.2);
+      border-radius: 50%;
+      animation: float 25s linear infinite;
+    }
+
+    .animated-bg span:nth-child(1) {
+      left: 20%;
+      animation-delay: 0s;
+      width: 100px;
+      height: 100px;
+    }
+
+    .animated-bg span:nth-child(2) {
+      left: 70%;
+      animation-delay: 5s;
+      width: 80px;
+      height: 80px;
+    }
+
+    .animated-bg span:nth-child(3) {
+      left: 40%;
+      animation-delay: 10s;
+      width: 120px;
+      height: 120px;
+    }
+
+    .animated-bg span:nth-child(4) {
+      left: 90%;
+      animation-delay: 15s;
+      width: 90px;
+      height: 90px;
+    }
+
+    .animated-bg span:nth-child(5) {
+      left: 10%;
+      animation-delay: 20s;
+      width: 70px;
+      height: 70px;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 0;
+      }
+
+      50% {
+        opacity: 0.6;
+      }
+
+      100% {
+        transform: translateY(-200px) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    header {
+      background: linear-gradient(to right, #4caf50, #81c784);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1.2rem;
+    }
+
+    .cards-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      padding: 60px 40px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card img {
+      border-radius: 10px;
+      width: 100px;
+      height: auto;
+      margin-bottom: 15px;
+    }
+
+    .card h2 {
+      font-size: 1.5rem;
+      color: #388e3c;
+    }
+
+    .card p {
+      font-size: 1rem;
+      margin: 10px 0 20px;
+      color: #555;
+    }
+
+    .card button {
+      padding: 10px 20px;
+      background-color: #66bb6a;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+
+    .card button:hover {
+      background-color: #388e3c;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    section.info-section {
+      padding: 60px 30px;
+      background-color: #e8f5e9;
+      text-align: center;
+    }
+
+    section.info-section h2 {
+      font-size: 2.5rem;
+      color: #2e7d32;
+      margin-bottom: 20px;
+    }
+
+    section.info-section p {
+      font-size: 1.1rem;
+      color: #444;
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #c8e6c9;
+      color: #2e7d32;
+      font-weight: bold;
+      margin-top: 50px;
+    }
+
+    .top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background-color: #28a745;
+      padding: 12px 18px;
+      border-radius: 30px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+
+    .top a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      font-size: 16px;
+      transition: color 0.2s ease;
+    }
+
+    .top:hover {
+      background-color: #218838;
+      transform: scale(1.05);
+    }
+
+    .top a:hover {
+      color: #e2e6ea;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 🌿 Navbar -->
+  <nav class="navbar navbar-default">
+    <div class="container-fluid">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#myNavbar">
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand" href="index.html">
+          <i class="fa fa-leaf"></i> Fresh Veggie Mart
+        </a>
+      </div>
+      <div class="collapse navbar-collapse" id="myNavbar">
+        <ul class="nav navbar-nav navbar-right">
+          <li><a href="project.html"><i class="fa fa-home"></i> Home</a></li>
+          <li><a href="about.html"><i class="fa fa-info-circle"></i> About</a></li>
+          <li><a href="products.html"><i class="fa fa-shopping-basket"></i> Products</a></li>
+          <li><a href="contact.html"><i class="fa fa-envelope"></i> Contact</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ✅ Animated Background -->
+  <div class="animated-bg">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header>
+    <h1>Fresh Veggies Market</h1>
+    <p>Healthy, Organic, and Locally Grown Vegetables</p>
+  </header>
+   <section class="cards-container">
+    <div class="card">
+      <img
+        src="https://static.vecteezy.com/system/resources/previews/055/504/785/large_2x/ripe-red-tomatoes-at-sunset-fresh-from-the-farm-organic-produce-healthy-food-free-photo.jpeg"
+        alt="Tomato">
+      <h2>Tomato</h2>
+      <p>Rich in Vitamin C and antioxidants. Great for salads and sauces.</p>
+      <a href="buy.html"><button>Buy Now</button></a>
+
+    </div>
+
+    <div class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTD7W3i450nvh6W8-yDTvlQRFLkfbtR8jbuyQ&s"
+        alt="Broccoli">
+      <h2>Broccoli</h2>
+      <p>Loaded with fiber and protein. Best when steamed or stir-fried.</p>
+      <a href="buy.html"><button>Buy Now</button></a>
+
+    </div>
+
+    <div class="card">
+      <img src="https://static.toiimg.com/thumb/resizemode-4,width-1280,height-720,msid-105672842/105672842.jpg"
+        alt="Carrot">
+      <h2>Carrot</h2>
+      <p>Good for vision. Tastes sweet and crunchy!</p>
+      <a href="buy.html"><button>Buy Now</button></a>
+
+    </div>
+
+    <div class="card">
+      <img src="https://www.trustbasket.com/cdn/shop/articles/Spinach.webp?v=1686909241" alt="Spinach">
+      <h2>Spinach</h2>
+      <p>Iron-rich green leaf that boosts your energy naturally.</p>
+      <a href="buy.html"><button>Buy Now</button></a>
+
+    </div>
+
+    <div class="card">
+      <img src="https://images.healthshots.com/healthshots/en/uploads/2024/07/24112903/1-40.jpg" alt="Bell Pepper">
+      <h2>Bell Pepper</h2>
+      <p>Colorful and sweet, full of Vitamin A and C.</p>
+      <a href="buy.html"><button>Buy Now</button></a>
+    </div>
+
+    <div class="card">
+      <img src="https://images.onlymyhealth.com/imported/images/2023/September/22_Sep_2023/Main-onion.jpg" alt="Onion">
+      <h2>Onion</h2>
+      <p>Staple for all cuisines. Adds great flavor and aroma.</p>
+      <a href="buy.html"><button>Buy Now</button></a>
+
+    </div>
+  </section>
+  <section class="info-section">
+    <h2>About Our Farming</h2>
+    <p>We use traditional and sustainable farming methods, avoiding synthetic pesticides and fertilizers. Our farms are located in rich soil areas, ensuring high-nutrient and fresh produce. We believe in growing food the way nature intended — clean, green, and nourishing.</p>
+  </section>
+
+  <section class="info-section">
+    <h2>Why Choose Fresh Veggies?</h2>
+    <p>Our vegetables are handpicked daily to ensure maximum freshness. We support local farmers and eco-friendly practices. When you shop with us, you're not just eating healthy — you're also supporting a healthy planet.</p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Fresh Veggies. All rights reserved.</p>
+    <div class="top">
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <!-- Required Bootstrap JS -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+</body>
+
+</html>
